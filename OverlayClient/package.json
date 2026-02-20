@@ -1,0 +1,17 @@
+{
+  "name": "iracing-overlay-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron-main.mjs",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "serve": "npx http-server . -p 5173 -c-1",
+    "overlay": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.3",
+    "typescript": "^5.9.2"
+  }
+}

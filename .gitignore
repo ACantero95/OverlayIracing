@@ -1,0 +1,18 @@
+# .NET
+**/bin/
+**/obj/
+
+# Node / Electron
+OverlayClient/node_modules/
+OverlayClient/dist/
+OverlayClient/.cache/
+
+# Local temp and diagnostics
+.tmp/
+api-overlay-*.jsonl
+api-overlay-*.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

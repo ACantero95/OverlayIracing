@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iRacing Overlay - Track Map</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="overlayRoot" class="overlay-root">
+    <section class="widget telemetry" data-widget="telemetry">
+      <div class="driver-inputs">
+        <div class="wheel-wrap">
+          <img id="wheelImg" src="./assets/ks.webp" alt="Volante" />
+          <div id="wheelFallback" class="wheel-fallback">VOLANTE</div>
+        </div>
+        <canvas id="inputGraph" width="230" height="110"></canvas>
+        <div class="telemetry-hud">
+          <div class="telemetry-bars">
+            <div class="telemetry-bar" title="Throttle">
+              <span id="telemetryBarThrottle" class="telemetry-bar-fill telemetry-bar-throttle"></span>
+            </div>
+            <div class="telemetry-bar" title="Brake">
+              <span id="telemetryBarBrake" class="telemetry-bar-fill telemetry-bar-brake"></span>
+            </div>
+            <div class="telemetry-bar" title="Clutch">
+              <span id="telemetryBarClutch" class="telemetry-bar-fill telemetry-bar-clutch"></span>
+            </div>
+          </div>
+          <div id="telemetryReadout" class="telemetry-main-readout">
+            <div class="telemetry-readout-gear" id="telemetryGear">N</div>
+            <div class="telemetry-readout-speed"><span id="telemetrySpeed">0</span><small>kph</small></div>
+            <div class="telemetry-readout-rpm">RPM <span id="telemetryRpm">0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget map" data-widget="map">
+      <header class="widget-header">Track Map</header>
+      <canvas id="trackMap" width="420" height="420"></canvas>
+    </section>
+
+    <section class="widget relative" data-widget="relative">
+      <header class="widget-header">Relative</header>
+      <div id="relativeMeta" class="list-meta"></div>
+      <ul id="relativeList" class="list"></ul>
+    </section>
+
+    <section class="widget standing" data-widget="standing">
+      <header class="widget-header">Standing</header>
+      <div id="standingMeta" class="list-meta"></div>
+      <ul id="standingList" class="list"></ul>
+    </section>
+
+    <section class="widget settings" data-widget="settings">
+      <header class="widget-header">Settings</header>
+      <div class="settings-body">
+        <label class="option">Font
+          <select id="optFont">
+            <option value="Segoe UI, Arial, sans-serif">Segoe UI</option>
+            <option value="Inter, Segoe UI, Arial, sans-serif">Inter</option>
+            <option value="Roboto, Segoe UI, Arial, sans-serif">Roboto</option>
+            <option value="Orbitron, Segoe UI, Arial, sans-serif">Orbitron</option>
+            <option value="Porsche911, Segoe UI, Arial, sans-serif">Porsche 911</option>
+            <option value="Formula1, Segoe UI, Arial, sans-serif">Formula 1</option>
+          </select>
+        </label>
+        <label class="option">Scale <input id="optScale" type="range" min="80" max="140" step="1" /></label>
+        <label class="option">Opacity <input id="optOpacity" type="range" min="45" max="100" step="1" /></label>
+        <label class="check"><input id="optCompact" type="checkbox" /> Compact rows</label>
+        <label class="check"><input id="optShowTelemetry" type="checkbox" /> Show telemetry</label>
+        <label class="check"><input id="optShowMap" type="checkbox" /> Show map</label>
+        <label class="check"><input id="optShowRelativeWidget" type="checkbox" /> Show relative</label>
+        <label class="check"><input id="optShowStandingWidget" type="checkbox" /> Show standing</label>
+        <label class="check"><input id="optShowTires" type="checkbox" /> Show tires</label>
+        <label class="check"><input id="optShowInc" type="checkbox" /> Show incidents</label>
+        <label class="check"><input id="optShowLap" type="checkbox" /> Show lap progress</label>
+        <label class="check"><input id="optShowPosChange" type="checkbox" /> Show position change</label>
+        <label class="option">Column layout
+          <select id="optColumnLayout">
+            <option value="balanced">Balanced</option>
+            <option value="driver-first">Driver first</option>
+            <option value="data-first">Data first</option>
+          </select>
+        </label>
+        <label class="check"><input id="optShowGapTime" type="checkbox" /> Show relative gap (time)</label>
+        <label class="check"><input id="optShowGapMeters" type="checkbox" /> Show relative gap (meters)</label>
+        <label class="check"><input id="optShowSessionMeta" type="checkbox" /> Show session info header</label>
+        <label class="check"><input id="optShowSof" type="checkbox" /> Show SOF in header</label>
+        <label class="check"><input id="optShowEstLaps" type="checkbox" /> Show estimated laps</label>
+        <label class="check"><input id="optShowFlags" type="checkbox" /> Show driver flag</label>
+        <div class="mode-buttons">
+          <button id="optModeLive" type="button">Usar datos reales</button>
+          <button id="optModeMock" type="button">Usar mock</button>
+        </div>
+        <div id="interactionMode" class="mode-status">Interacción: PASSTHROUGH (Ctrl+Shift+L)</div>
+        <div id="modeStatus" class="mode-status">Fuente: --</div>
+        <button id="optReset" type="button">Reset layout</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>

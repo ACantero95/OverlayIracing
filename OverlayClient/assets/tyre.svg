@@ -1,0 +1,78 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      /* Configuración dinámica: Cambia el color aquí para otros compuestos */
+      /* SOFT: #EE252A | MEDIUM: #F2D329 | HARD: #FFFFFF | INTERMEDIATE: #39B54A | WET: #00AEEF */
+      --tire-color: #EE252A; 
+    }
+    .text-soft {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      fill: var(--tire-color);
+      letter-spacing: 3px;
+    }
+    .accent {
+      fill: none;
+      stroke: var(--tire-color);
+      stroke-width: 14;
+      stroke-linecap: square;
+    }
+    .checkers {
+      fill: var(--tire-color);
+    }
+  </style>
+
+  <defs>
+    <path id="topTextPath" d="M 70 250 A 180 180 0 0 1 430 250" />
+    <path id="botTextPath" d="M 70 250 A 180 180 0 0 0 430 250" />
+    
+    <g id="cutout">
+      <path d="M 250 115 L 235 210 A 15 15 0 0 0 265 210 Z" fill="#4A4A4A" />
+    </g>
+  </defs>
+
+  <circle cx="250" cy="250" r="240" fill="#0F0F0F" />
+
+  <path d="M 94 360 A 190 190 0 0 1 94 140" class="accent" />
+  <path d="M 406 140 A 190 190 0 0 1 406 360" class="accent" />
+
+  <g class="checkers">
+    <g transform="translate(85, 125) rotate(-35)">
+      <rect x="0" y="0" width="12" height="12" />
+      <rect x="12" y="-12" width="12" height="12" />
+      <rect x="12" y="12" width="12" height="12" />
+      <rect x="24" y="0" width="12" height="12" />
+    </g>
+    <g transform="translate(415, 375) rotate(145)">
+      <rect x="0" y="0" width="12" height="12" />
+      <rect x="12" y="-12" width="12" height="12" />
+      <rect x="12" y="12" width="12" height="12" />
+      <rect x="24" y="0" width="12" height="12" />
+    </g>
+  </g>
+
+  <text class="text-soft">
+    <textPath href="#topTextPath" startOffset="50%" text-anchor="middle">SOFT</textPath>
+  </text>
+  <text class="text-soft">
+    <textPath href="#botTextPath" startOffset="50%" text-anchor="middle">SOFT</textPath>
+  </text>
+
+  <circle cx="250" cy="250" r="142" fill="#828282" />
+  <circle cx="250" cy="250" r="130" fill="#707070" />
+
+  <use href="#cutout" />
+  <use href="#cutout" transform="rotate(36 250 250)" />
+  <use href="#cutout" transform="rotate(72 250 250)" />
+  <use href="#cutout" transform="rotate(108 250 250)" />
+  <use href="#cutout" transform="rotate(144 250 250)" />
+  <use href="#cutout" transform="rotate(180 250 250)" />
+  <use href="#cutout" transform="rotate(216 250 250)" />
+  <use href="#cutout" transform="rotate(252 250 250)" />
+  <use href="#cutout" transform="rotate(288 250 250)" />
+  <use href="#cutout" transform="rotate(324 250 250)" />
+
+  <circle cx="250" cy="250" r="45" fill="#5E5E5E" />
+  <circle cx="250" cy="250" r="22" fill="#FFFFFF" />
+</svg>
